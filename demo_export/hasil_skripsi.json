@@ -1,0 +1,323 @@
+{
+ "catatan": "Angka PENELITIAN: Tahap A, 10 pengulangan per sel, GPU NVIDIA GeForce RTX 3060 Laptop, framework asli. Tidak diukur oleh demo. Statistik yang dipakai adalah median antar-pengulangan.",
+ "sumber": [
+  "analysis_v2/t_klasifikasi.csv",
+  "analysis_v2/t_robustness.csv",
+  "analysis_v2/t_komputasi.csv"
+ ],
+ "arsitektur": {
+  "lenet5": {
+   "parameter": 61706,
+   "modul_berparameter": 5,
+   "flops_per_citra": 833040,
+   "per_lengan": {
+    "pt_loop": {
+     "akurasi_median": 0.9856,
+     "akurasi_mean": 0.98565,
+     "akurasi_std": 0.0008682677518,
+     "akurasi_ci_low": 0.98515,
+     "akurasi_ci_high": 0.98617,
+     "n": 10
+    },
+    "tf_tape": {
+     "akurasi_median": 0.98525,
+     "akurasi_mean": 0.98545,
+     "akurasi_std": 0.0006802777211,
+     "akurasi_ci_low": 0.98508,
+     "akurasi_ci_high": 0.98587,
+     "n": 10
+    },
+    "tf_fit": {
+     "akurasi_median": 0.98525,
+     "akurasi_mean": 0.98545,
+     "akurasi_std": 0.0006802777211,
+     "akurasi_ci_low": 0.98508,
+     "akurasi_ci_high": 0.98587,
+     "n": 10
+    }
+   }
+  },
+  "custom": {
+   "parameter": 315146,
+   "modul_berparameter": 4,
+   "flops_per_citra": 7340800,
+   "per_lengan": {
+    "pt_loop": {
+     "akurasi_median": 0.9927,
+     "akurasi_mean": 0.99277,
+     "akurasi_std": 0.0008233400809,
+     "akurasi_ci_low": 0.99228,
+     "akurasi_ci_high": 0.99326,
+     "n": 10
+    },
+    "tf_tape": {
+     "akurasi_median": 0.99285,
+     "akurasi_mean": 0.9928,
+     "akurasi_std": 0.0003055050463,
+     "akurasi_ci_low": 0.99262,
+     "akurasi_ci_high": 0.99297,
+     "n": 10
+    },
+    "tf_fit": {
+     "akurasi_median": 0.99285,
+     "akurasi_mean": 0.9928,
+     "akurasi_std": 0.0003055050463,
+     "akurasi_ci_low": 0.99262,
+     "akurasi_ci_high": 0.99297,
+     "n": 10
+    }
+   }
+  },
+  "resnet8": {
+   "parameter": 77754,
+   "modul_berparameter": 19,
+   "flops_per_citra": 24413440,
+   "per_lengan": {
+    "pt_loop": {
+     "akurasi_median": 0.9894,
+     "akurasi_mean": 0.98745,
+     "akurasi_std": 0.005387897962,
+     "akurasi_ci_low": 0.98391,
+     "akurasi_ci_high": 0.99005,
+     "n": 10
+    },
+    "tf_tape": {
+     "akurasi_median": 0.9888,
+     "akurasi_mean": 0.97934,
+     "akurasi_std": 0.03059201784,
+     "akurasi_ci_low": 0.95969975,
+     "akurasi_ci_high": 0.98976,
+     "n": 10
+    },
+    "tf_fit": {
+     "akurasi_median": 0.9888,
+     "akurasi_mean": 0.97934,
+     "akurasi_std": 0.03059201784,
+     "akurasi_ci_low": 0.95969975,
+     "akurasi_ci_high": 0.98976,
+     "n": 10
+    }
+   }
+  }
+ },
+ "robustness_cnn_custom": {
+  "pt_loop": {
+   "gaussian_blur_0.5": {
+    "jenis": "gaussian_blur",
+    "severity": 0.5,
+    "akurasi_median": 0.99225,
+    "retensi_median": 0.9995464724,
+    "drop_median": 0.00045
+   },
+   "gaussian_blur_1": {
+    "jenis": "gaussian_blur",
+    "severity": 1.0,
+    "akurasi_median": 0.9849,
+    "retensi_median": 0.9914864056,
+    "drop_median": 0.00845
+   },
+   "gaussian_blur_1.5": {
+    "jenis": "gaussian_blur",
+    "severity": 1.5,
+    "akurasi_median": 0.9538,
+    "retensi_median": 0.9608958883,
+    "drop_median": 0.03885
+   },
+   "gaussian_noise_0.1": {
+    "jenis": "gaussian_noise",
+    "severity": 0.1,
+    "akurasi_median": 0.9927,
+    "retensi_median": 0.9997986306,
+    "drop_median": 0.0002
+   },
+   "gaussian_noise_0.2": {
+    "jenis": "gaussian_noise",
+    "severity": 0.2,
+    "akurasi_median": 0.99225,
+    "retensi_median": 0.9999496627,
+    "drop_median": 5e-05
+   },
+   "gaussian_noise_0.3": {
+    "jenis": "gaussian_noise",
+    "severity": 0.3,
+    "akurasi_median": 0.991,
+    "retensi_median": 0.9986390924,
+    "drop_median": 0.00135
+   },
+   "salt_pepper_0.05": {
+    "jenis": "salt_pepper",
+    "severity": 0.05,
+    "akurasi_median": 0.984,
+    "retensi_median": 0.991286586,
+    "drop_median": 0.00865
+   },
+   "salt_pepper_0.1": {
+    "jenis": "salt_pepper",
+    "severity": 0.1,
+    "akurasi_median": 0.95775,
+    "retensi_median": 0.9648906085,
+    "drop_median": 0.03485
+   },
+   "salt_pepper_0.2": {
+    "jenis": "salt_pepper",
+    "severity": 0.2,
+    "akurasi_median": 0.8051,
+    "retensi_median": 0.8119607578,
+    "drop_median": 0.18645
+   }
+  },
+  "tf_tape": {
+   "gaussian_blur_0.5": {
+    "jenis": "gaussian_blur",
+    "severity": 0.5,
+    "akurasi_median": 0.9921,
+    "retensi_median": 0.9991940764,
+    "drop_median": 0.0008
+   },
+   "gaussian_blur_1": {
+    "jenis": "gaussian_blur",
+    "severity": 1.0,
+    "akurasi_median": 0.9843,
+    "retensi_median": 0.991334576,
+    "drop_median": 0.0086
+   },
+   "gaussian_blur_1.5": {
+    "jenis": "gaussian_blur",
+    "severity": 1.5,
+    "akurasi_median": 0.94675,
+    "retensi_median": 0.9539523807,
+    "drop_median": 0.0457
+   },
+   "gaussian_noise_0.1": {
+    "jenis": "gaussian_noise",
+    "severity": 0.1,
+    "akurasi_median": 0.99285,
+    "retensi_median": 0.9998993153,
+    "drop_median": 0.0001
+   },
+   "gaussian_noise_0.2": {
+    "jenis": "gaussian_noise",
+    "severity": 0.2,
+    "akurasi_median": 0.99275,
+    "retensi_median": 0.9999496425,
+    "drop_median": 5e-05
+   },
+   "gaussian_noise_0.3": {
+    "jenis": "gaussian_noise",
+    "severity": 0.3,
+    "akurasi_median": 0.99085,
+    "retensi_median": 0.9981869256,
+    "drop_median": 0.0018
+   },
+   "salt_pepper_0.05": {
+    "jenis": "salt_pepper",
+    "severity": 0.05,
+    "akurasi_median": 0.98215,
+    "retensi_median": 0.9895717223,
+    "drop_median": 0.01035
+   },
+   "salt_pepper_0.1": {
+    "jenis": "salt_pepper",
+    "severity": 0.1,
+    "akurasi_median": 0.9537,
+    "retensi_median": 0.9609067702,
+    "drop_median": 0.0388
+   },
+   "salt_pepper_0.2": {
+    "jenis": "salt_pepper",
+    "severity": 0.2,
+    "akurasi_median": 0.78525,
+    "retensi_median": 0.7910242313,
+    "drop_median": 0.20745
+   }
+  },
+  "tf_fit": {
+   "gaussian_blur_0.5": {
+    "jenis": "gaussian_blur",
+    "severity": 0.5,
+    "akurasi_median": 0.9921,
+    "retensi_median": 0.9991940764,
+    "drop_median": 0.0008
+   },
+   "gaussian_blur_1": {
+    "jenis": "gaussian_blur",
+    "severity": 1.0,
+    "akurasi_median": 0.9843,
+    "retensi_median": 0.991334576,
+    "drop_median": 0.0086
+   },
+   "gaussian_blur_1.5": {
+    "jenis": "gaussian_blur",
+    "severity": 1.5,
+    "akurasi_median": 0.94675,
+    "retensi_median": 0.9539523807,
+    "drop_median": 0.0457
+   },
+   "gaussian_noise_0.1": {
+    "jenis": "gaussian_noise",
+    "severity": 0.1,
+    "akurasi_median": 0.99285,
+    "retensi_median": 0.9998993153,
+    "drop_median": 0.0001
+   },
+   "gaussian_noise_0.2": {
+    "jenis": "gaussian_noise",
+    "severity": 0.2,
+    "akurasi_median": 0.99275,
+    "retensi_median": 0.9999496425,
+    "drop_median": 5e-05
+   },
+   "gaussian_noise_0.3": {
+    "jenis": "gaussian_noise",
+    "severity": 0.3,
+    "akurasi_median": 0.99085,
+    "retensi_median": 0.9981869256,
+    "drop_median": 0.0018
+   },
+   "salt_pepper_0.05": {
+    "jenis": "salt_pepper",
+    "severity": 0.05,
+    "akurasi_median": 0.98215,
+    "retensi_median": 0.9895717223,
+    "drop_median": 0.01035
+   },
+   "salt_pepper_0.1": {
+    "jenis": "salt_pepper",
+    "severity": 0.1,
+    "akurasi_median": 0.9537,
+    "retensi_median": 0.9609067702,
+    "drop_median": 0.0388
+   },
+   "salt_pepper_0.2": {
+    "jenis": "salt_pepper",
+    "severity": 0.2,
+    "akurasi_median": 0.78525,
+    "retensi_median": 0.7910242313,
+    "drop_median": 0.20745
+   }
+  }
+ },
+ "komputasi_cnn_custom": {
+  "pt_loop": {
+   "latensi_batch1_ms": 0.5991563775,
+   "throughput_citra_per_s": 160226.6122,
+   "waktu_latih_per_epoch_s": 2.30398259,
+   "waktu_per_langkah_ms": 5.459674384,
+   "memori_terpesan_mb": 266.338304
+  },
+  "tf_tape": {
+   "latensi_batch1_ms": 1.06670239,
+   "throughput_citra_per_s": 120890.3812,
+   "waktu_latih_per_epoch_s": 4.158331783,
+   "waktu_per_langkah_ms": 9.853866784,
+   "memori_terpesan_mb": 241.58528
+  },
+  "tf_fit": {
+   "latensi_batch1_ms": 1.030679997,
+   "throughput_citra_per_s": 104835.9046,
+   "waktu_latih_per_epoch_s": 7.254566804,
+   "waktu_per_langkah_ms": 17.1909166,
+   "memori_terpesan_mb": 357.03168
+  }
+ }
+}

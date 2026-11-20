@@ -1,0 +1,12 @@
+# Impeccable Remediation Plan
+
+Native execution continues under the user's instruction to apply harden, adapt and polish together. Target: all four findings in `docs/reviews/2026-11-17-impeccable-audit.md`.
+
+- [x] Harden canvas pointer ownership. Only the first primary pointer can move/finish a stroke. Matching cancel, lost capture and window blur end it cleanly; clear discards an active stroke without predicting. Add failing unit and synthesized-touch regressions, then implement.
+- [x] Preserve previous results only for the same canvas/sample while corruption settings update or retry fails. Mark retained results explicitly as previous, dim them, keep preview configuration tied to the retained response, and atomically replace all six when the newest request succeeds. Clear/redraw/source changes must remove previous output immediately. Add failing hook/component tests before implementing.
+- [x] Add a compact, paired six-model summary inside the robustness panel on mobile/tablet, adjacent to the slider. Keep all detailed cards and no tabs. Expose legend group semantics. Remove the decorative eyebrow banned by Impeccable's craft floor. Add semantic selection styling and test summary/stale states.
+- [x] Polish and inspect the complete flow at desktop/mobile/intermediate widths with actual models, slow/error requests, keyboard, synthesized touch and reduced motion. Re-run Impeccable detector/axe checks, independent review, existing suites and build. Keep the user's server running, and update the audit report with outcomes and limitations.
+
+Constraints: no thesis/model edits, no retraining or backend changes, existing paired three-column visual identity, no new external runtime dependencies. Product source and model probability remain distinct; retained values must never appear to belong to the new slider setting.
+
+Evidence: all four tracked findings resolved.21 React tests and10 real Chromium checks passed; build/types/lint/format checks passed. Axe rechecks of current desktop, retained desktop and mobile summary states returned zero violations/incomplete checks after only the known decorative line was suppressed in private test pages for reliable background detection.11 viewport widths320–1440px had no page overflow. Mobile slider-to-summary gap168px (previously403px). Independent review found no actionable defect. Physical devices, Safari/Firefox and screen-reader sessions remain untested. Existing user server remains running.

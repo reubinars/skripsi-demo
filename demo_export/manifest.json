@@ -1,0 +1,70 @@
+{
+ "arsitektur": "custom",
+ "varian": "V0",
+ "seed": 2,
+ "parameter": 315146,
+ "model": {
+  "pytorch": {
+   "berkas": "model_pytorch.onnx",
+   "sha256": "588e4dc028e3bf634844142b309fcf73ee24e70871fdb6a7a42301ea2408653f",
+   "ukuran_byte": 1262071,
+   "lengan_sumber": "pt_loop",
+   "akurasi_uji": 0.9925,
+   "salah_klasifikasi": 75,
+   "checksum_bobot": "494dd21603e0e9a0",
+   "init_checksum": "3cc644a95115f388",
+   "berkas_hasil_skripsi": "results_v2/mnist_pt_loop_custom_V0_128_matched_2.json"
+  },
+  "tensorflow": {
+   "berkas": "model_tensorflow.onnx",
+   "sha256": "ab30dfc32296185966f4fcd2c860366e61ffdaf3ca5a9c3ca9bff59282f42111",
+   "ukuran_byte": 1262071,
+   "lengan_sumber": "tf_fit",
+   "akurasi_uji": 0.9929,
+   "salah_klasifikasi": 71,
+   "checksum_bobot": "0416a482848ba86b",
+   "init_checksum": "3cc644a95115f388",
+   "berkas_hasil_skripsi": "results_v2/mnist_tf_fit_custom_V0_128_matched_2.json"
+  }
+ },
+ "banding": {
+  "berbeda": 57,
+  "dari": 10000
+ },
+ "masukan": {
+  "nama": "input",
+  "bentuk": [
+   null,
+   1,
+   32,
+   32
+  ],
+  "dtype": "float32",
+  "rentang": [
+   -1.0,
+   1.0
+  ],
+  "latar": -1.0,
+  "tata_letak": "NCHW"
+ },
+ "keluaran": {
+  "nama": "logits",
+  "jenis": "logit, BELUM softmax"
+ },
+ "prapemrosesan": [
+  "citra uint8 28x28, digit putih di atas latar hitam",
+  "pad_then_normalize (preprocess_ref.py): padding 28->32 dengan 0 pada skala mentah, lalu (x/255 - 0.5)/0.5",
+  "transposisi NHWC -> NCHW"
+ ],
+ "onnx": {
+  "opset": 17,
+  "onnx": "1.23.1",
+  "onnxruntime": "1.30.0"
+ },
+ "versi": {
+  "torch": "2.5.1+cu121",
+  "numpy": "2.4.3"
+ },
+ "dibuat_pada": "2026-10-01T19:48:00+0700",
+ "lulus_seluruh_pemeriksaan": true
+}

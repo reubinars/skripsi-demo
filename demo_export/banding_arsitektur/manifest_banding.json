@@ -1,0 +1,450 @@
+{
+ "keterangan": "Model pembanding untuk tab Banding Arsitektur. Model utama (CNN Custom V0, seed 2) tetap di ../manifest.json.",
+ "aturan_seed": "akurasi uji paling dekat ke median sel di pt_loop dan tf_fit sekaligus",
+ "seed": {
+  "lenet5": 4,
+  "resnet8": 5
+ },
+ "parameter": {
+  "lenet5": 61706,
+  "resnet8": 77754
+ },
+ "model": {
+  "lenet5": {
+   "pytorch": {
+    "berkas": "model_lenet5_pytorch.onnx",
+    "sha256": "8ae95048abf5b57ed0fcb1112cb4ec3a1e41342974ab4085ebacbb9b5399de80",
+    "ukuran_byte": 248638,
+    "seed": 4,
+    "lengan_sumber": "pt_loop",
+    "akurasi_uji": 0.9855,
+    "akurasi_skripsi": 0.9855,
+    "catatan_akurasi": null,
+    "salah_klasifikasi": 145,
+    "checksum_bobot": "e3fccfbed32c6a22",
+    "init_checksum": "decf08dcf785c266",
+    "berkas_hasil_skripsi": "results_v2/mnist_pt_loop_lenet5_base_128_matched_4.json"
+   },
+   "tensorflow": {
+    "berkas": "model_lenet5_tensorflow.onnx",
+    "sha256": "75390dd157c378a40dc9ec0fffd87a95fba1147589d11c36cdc4e758135bfd72",
+    "ukuran_byte": 248638,
+    "seed": 4,
+    "lengan_sumber": "tf_fit",
+    "akurasi_uji": 0.9851,
+    "akurasi_skripsi": 0.9852,
+    "catatan_akurasi": "Akurasi skripsi 98.52% diukur di GPU dengan TF32 (bawaan TensorFlow); evaluasi FP32 penuh (ONNX, Keras CPU, Keras GPU tanpa TF32) memberi 98.51%. Berbeda prediksi pada citra #2528.",
+    "salah_klasifikasi": 149,
+    "checksum_bobot": "49093555100011b6",
+    "init_checksum": "decf08dcf785c266",
+    "berkas_hasil_skripsi": "results_v2/mnist_tf_fit_lenet5_base_128_matched_4.json"
+   }
+  },
+  "resnet8": {
+   "pytorch": {
+    "berkas": "model_resnet8_pytorch.onnx",
+    "sha256": "ab83222dcbdb00d942d546741973d02e8769b961fa195a8530d0051fb286d696",
+    "ukuran_byte": 313191,
+    "seed": 5,
+    "lengan_sumber": "pt_loop",
+    "akurasi_uji": 0.9892,
+    "akurasi_skripsi": 0.9892,
+    "catatan_akurasi": null,
+    "salah_klasifikasi": 108,
+    "checksum_bobot": "2d17d32474801611",
+    "init_checksum": "3170bd23855377f4",
+    "berkas_hasil_skripsi": "results_v2/mnist_pt_loop_resnet8_base_128_matched_5.json"
+   },
+   "tensorflow": {
+    "berkas": "model_resnet8_tensorflow.onnx",
+    "sha256": "ba23687830b81596db39b5e18974240011f201b0b7823cce0851ac78b13a6a67",
+    "ukuran_byte": 313191,
+    "seed": 5,
+    "lengan_sumber": "tf_fit",
+    "akurasi_uji": 0.9888,
+    "akurasi_skripsi": 0.9888,
+    "catatan_akurasi": null,
+    "salah_klasifikasi": 112,
+    "checksum_bobot": "4094db851e4b6854",
+    "init_checksum": "3170bd23855377f4",
+    "berkas_hasil_skripsi": "results_v2/mnist_tf_fit_resnet8_base_128_matched_5.json"
+   }
+  }
+ },
+ "robustness_penelitian": {
+  "lenet5": {
+   "pt_loop": {
+    "gaussian_blur_0.5": {
+     "akurasi_median": 0.9851,
+     "retensi_median": 0.9994417789
+    },
+    "gaussian_blur_1": {
+     "akurasi_median": 0.9819,
+     "retensi_median": 0.9960450252
+    },
+    "gaussian_blur_1.5": {
+     "akurasi_median": 0.9646,
+     "retensi_median": 0.9784400126
+    },
+    "gaussian_noise_0.1": {
+     "akurasi_median": 0.9852,
+     "retensi_median": 0.9999492386
+    },
+    "gaussian_noise_0.2": {
+     "akurasi_median": 0.9841,
+     "retensi_median": 0.9987303353
+    },
+    "gaussian_noise_0.3": {
+     "akurasi_median": 0.98145,
+     "retensi_median": 0.9961417402
+    },
+    "salt_pepper_0.05": {
+     "akurasi_median": 0.97365,
+     "retensi_median": 0.9878754006
+    },
+    "salt_pepper_0.1": {
+     "akurasi_median": 0.95425,
+     "retensi_median": 0.9678975759
+    },
+    "salt_pepper_0.2": {
+     "akurasi_median": 0.8942,
+     "retensi_median": 0.9081862153
+    }
+   },
+   "tf_tape": {
+    "gaussian_blur_0.5": {
+     "akurasi_median": 0.985,
+     "retensi_median": 0.9996957093
+    },
+    "gaussian_blur_1": {
+     "akurasi_median": 0.98165,
+     "retensi_median": 0.9964486575
+    },
+    "gaussian_blur_1.5": {
+     "akurasi_median": 0.96455,
+     "retensi_median": 0.9785427758
+    },
+    "gaussian_noise_0.1": {
+     "akurasi_median": 0.9852,
+     "retensi_median": 0.999847901
+    },
+    "gaussian_noise_0.2": {
+     "akurasi_median": 0.9844,
+     "retensi_median": 0.9991371791
+    },
+    "gaussian_noise_0.3": {
+     "akurasi_median": 0.982,
+     "retensi_median": 0.9964999647
+    },
+    "salt_pepper_0.05": {
+     "akurasi_median": 0.97575,
+     "retensi_median": 0.9902572941
+    },
+    "salt_pepper_0.1": {
+     "akurasi_median": 0.9577,
+     "retensi_median": 0.9711019878
+    },
+    "salt_pepper_0.2": {
+     "akurasi_median": 0.8922,
+     "retensi_median": 0.9056950378
+    }
+   },
+   "tf_fit": {
+    "gaussian_blur_0.5": {
+     "akurasi_median": 0.985,
+     "retensi_median": 0.9996957093
+    },
+    "gaussian_blur_1": {
+     "akurasi_median": 0.98165,
+     "retensi_median": 0.9964486575
+    },
+    "gaussian_blur_1.5": {
+     "akurasi_median": 0.96455,
+     "retensi_median": 0.9785427758
+    },
+    "gaussian_noise_0.1": {
+     "akurasi_median": 0.9852,
+     "retensi_median": 0.999847901
+    },
+    "gaussian_noise_0.2": {
+     "akurasi_median": 0.9844,
+     "retensi_median": 0.9991371791
+    },
+    "gaussian_noise_0.3": {
+     "akurasi_median": 0.982,
+     "retensi_median": 0.9964999647
+    },
+    "salt_pepper_0.05": {
+     "akurasi_median": 0.97575,
+     "retensi_median": 0.9902572941
+    },
+    "salt_pepper_0.1": {
+     "akurasi_median": 0.9577,
+     "retensi_median": 0.9711019878
+    },
+    "salt_pepper_0.2": {
+     "akurasi_median": 0.8922,
+     "retensi_median": 0.9056950378
+    }
+   }
+  },
+  "custom": {
+   "pt_loop": {
+    "gaussian_blur_0.5": {
+     "akurasi_median": 0.99225,
+     "retensi_median": 0.9995464724
+    },
+    "gaussian_blur_1": {
+     "akurasi_median": 0.9849,
+     "retensi_median": 0.9914864056
+    },
+    "gaussian_blur_1.5": {
+     "akurasi_median": 0.9538,
+     "retensi_median": 0.9608958883
+    },
+    "gaussian_noise_0.1": {
+     "akurasi_median": 0.9927,
+     "retensi_median": 0.9997986306
+    },
+    "gaussian_noise_0.2": {
+     "akurasi_median": 0.99225,
+     "retensi_median": 0.9999496627
+    },
+    "gaussian_noise_0.3": {
+     "akurasi_median": 0.991,
+     "retensi_median": 0.9986390924
+    },
+    "salt_pepper_0.05": {
+     "akurasi_median": 0.984,
+     "retensi_median": 0.991286586
+    },
+    "salt_pepper_0.1": {
+     "akurasi_median": 0.95775,
+     "retensi_median": 0.9648906085
+    },
+    "salt_pepper_0.2": {
+     "akurasi_median": 0.8051,
+     "retensi_median": 0.8119607578
+    }
+   },
+   "tf_tape": {
+    "gaussian_blur_0.5": {
+     "akurasi_median": 0.9921,
+     "retensi_median": 0.9991940764
+    },
+    "gaussian_blur_1": {
+     "akurasi_median": 0.9843,
+     "retensi_median": 0.991334576
+    },
+    "gaussian_blur_1.5": {
+     "akurasi_median": 0.94675,
+     "retensi_median": 0.9539523807
+    },
+    "gaussian_noise_0.1": {
+     "akurasi_median": 0.99285,
+     "retensi_median": 0.9998993153
+    },
+    "gaussian_noise_0.2": {
+     "akurasi_median": 0.99275,
+     "retensi_median": 0.9999496425
+    },
+    "gaussian_noise_0.3": {
+     "akurasi_median": 0.99085,
+     "retensi_median": 0.9981869256
+    },
+    "salt_pepper_0.05": {
+     "akurasi_median": 0.98215,
+     "retensi_median": 0.9895717223
+    },
+    "salt_pepper_0.1": {
+     "akurasi_median": 0.9537,
+     "retensi_median": 0.9609067702
+    },
+    "salt_pepper_0.2": {
+     "akurasi_median": 0.78525,
+     "retensi_median": 0.7910242313
+    }
+   },
+   "tf_fit": {
+    "gaussian_blur_0.5": {
+     "akurasi_median": 0.9921,
+     "retensi_median": 0.9991940764
+    },
+    "gaussian_blur_1": {
+     "akurasi_median": 0.9843,
+     "retensi_median": 0.991334576
+    },
+    "gaussian_blur_1.5": {
+     "akurasi_median": 0.94675,
+     "retensi_median": 0.9539523807
+    },
+    "gaussian_noise_0.1": {
+     "akurasi_median": 0.99285,
+     "retensi_median": 0.9998993153
+    },
+    "gaussian_noise_0.2": {
+     "akurasi_median": 0.99275,
+     "retensi_median": 0.9999496425
+    },
+    "gaussian_noise_0.3": {
+     "akurasi_median": 0.99085,
+     "retensi_median": 0.9981869256
+    },
+    "salt_pepper_0.05": {
+     "akurasi_median": 0.98215,
+     "retensi_median": 0.9895717223
+    },
+    "salt_pepper_0.1": {
+     "akurasi_median": 0.9537,
+     "retensi_median": 0.9609067702
+    },
+    "salt_pepper_0.2": {
+     "akurasi_median": 0.78525,
+     "retensi_median": 0.7910242313
+    }
+   }
+  },
+  "resnet8": {
+   "pt_loop": {
+    "gaussian_blur_0.5": {
+     "akurasi_median": 0.9858,
+     "retensi_median": 0.9973721644
+    },
+    "gaussian_blur_1": {
+     "akurasi_median": 0.8143,
+     "retensi_median": 0.8241502904
+    },
+    "gaussian_blur_1.5": {
+     "akurasi_median": 0.3126,
+     "retensi_median": 0.3164666842
+    },
+    "gaussian_noise_0.1": {
+     "akurasi_median": 0.93845,
+     "retensi_median": 0.9471558793
+    },
+    "gaussian_noise_0.2": {
+     "akurasi_median": 0.3132,
+     "retensi_median": 0.3165221549
+    },
+    "gaussian_noise_0.3": {
+     "akurasi_median": 0.14485,
+     "retensi_median": 0.1463648058
+    },
+    "salt_pepper_0.05": {
+     "akurasi_median": 0.76265,
+     "retensi_median": 0.7767171717
+    },
+    "salt_pepper_0.1": {
+     "akurasi_median": 0.36355,
+     "retensi_median": 0.3699915047
+    },
+    "salt_pepper_0.2": {
+     "akurasi_median": 0.1549,
+     "retensi_median": 0.1570637054
+    }
+   },
+   "tf_tape": {
+    "gaussian_blur_0.5": {
+     "akurasi_median": 0.98755,
+     "retensi_median": 0.99828017
+    },
+    "gaussian_blur_1": {
+     "akurasi_median": 0.8463,
+     "retensi_median": 0.8560144974
+    },
+    "gaussian_blur_1.5": {
+     "akurasi_median": 0.30525,
+     "retensi_median": 0.3202012097
+    },
+    "gaussian_noise_0.1": {
+     "akurasi_median": 0.96515,
+     "retensi_median": 0.9764870705
+    },
+    "gaussian_noise_0.2": {
+     "akurasi_median": 0.35485,
+     "retensi_median": 0.3587395198
+    },
+    "gaussian_noise_0.3": {
+     "akurasi_median": 0.1315,
+     "retensi_median": 0.1329894822
+    },
+    "salt_pepper_0.05": {
+     "akurasi_median": 0.78305,
+     "retensi_median": 0.7920009181
+    },
+    "salt_pepper_0.1": {
+     "akurasi_median": 0.39925,
+     "retensi_median": 0.4038118389
+    },
+    "salt_pepper_0.2": {
+     "akurasi_median": 0.118,
+     "retensi_median": 0.1191543757
+    }
+   },
+   "tf_fit": {
+    "gaussian_blur_0.5": {
+     "akurasi_median": 0.98755,
+     "retensi_median": 0.99828017
+    },
+    "gaussian_blur_1": {
+     "akurasi_median": 0.8463,
+     "retensi_median": 0.8560144974
+    },
+    "gaussian_blur_1.5": {
+     "akurasi_median": 0.30525,
+     "retensi_median": 0.3202012097
+    },
+    "gaussian_noise_0.1": {
+     "akurasi_median": 0.96515,
+     "retensi_median": 0.9764870705
+    },
+    "gaussian_noise_0.2": {
+     "akurasi_median": 0.35485,
+     "retensi_median": 0.3587395198
+    },
+    "gaussian_noise_0.3": {
+     "akurasi_median": 0.1315,
+     "retensi_median": 0.1329894822
+    },
+    "salt_pepper_0.05": {
+     "akurasi_median": 0.78305,
+     "retensi_median": 0.7920009181
+    },
+    "salt_pepper_0.1": {
+     "akurasi_median": 0.39925,
+     "retensi_median": 0.4038118389
+    },
+    "salt_pepper_0.2": {
+     "akurasi_median": 0.118,
+     "retensi_median": 0.1191543757
+    }
+   }
+  }
+ },
+ "masukan": {
+  "nama": "input",
+  "bentuk": [
+   null,
+   1,
+   32,
+   32
+  ],
+  "dtype": "float32",
+  "tata_letak": "NCHW"
+ },
+ "keluaran": {
+  "nama": "logits",
+  "jenis": "logit, BELUM softmax"
+ },
+ "onnx": {
+  "opset": 17,
+  "onnx": "1.23.1",
+  "onnxruntime": "1.30.0"
+ },
+ "versi": {
+  "torch": "2.5.1+cu121",
+  "numpy": "2.4.3"
+ },
+ "dibuat_pada": "2026-10-03T16:25:34+0700",
+ "lulus_seluruh_pemeriksaan": true
+}
